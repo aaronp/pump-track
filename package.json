@@ -1,0 +1,14 @@
+{
+  "name": "pump-track",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Eyam Pump Track: a one-button BMX pump-track game, as a web component and a nano app.",
+  "dependencies": {
+    "@pritzlaff/nano-core": "^0.5.4",
+    "typebox": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
+}

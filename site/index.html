@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyam Pump Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header>
+<h1>EYAM PUMP TRACK</h1>
+<nav aria-label="Main">
+<a href="#game">Ride</a>
+<a id="nano" class="primary" target="_blank" rel="noopener">Install in nano</a>
+<a id="manifest">nano.json</a>
+</nav>
+</header>
+<main>
+<pump-track-game id="game"></pump-track-game>
+<section aria-live="polite">
+<h2>RUNS</h2>
+<p id="none" class="muted">No runs yet. Finished time trials and trick jams turn up here, from the game's <code>gameover</code> event.</p>
+<ol id="runs"></ol>
+</section>
+</main>
+<script type="module" src="../src/pump-track-game.js"></script>
+<script type="module">
+// nano imports the app from our nano.json, served beside this page.
+const manifest = new URL('nano.json', location.href).href;
+document.getElementById('manifest').href = manifest;
+document.getElementById('nano').href = 'https://aaronp.github.io/nano/?src=' + encodeURIComponent(manifest);
+
+const clock = (ms) => `${Math.floor(ms / 60000)}:${String(((ms % 60000) / 1000).toFixed(2)).padStart(5, '0')}`;
+document.getElementById('game').addEventListener('gameover', (e) => {
+  const { mode, score, ms, newBest } = e.detail;
+  const li = document.createElement('li');
+  li.textContent = (mode === 'trial' ? `Time trial: ${clock(ms)}` : `Trick jam: ${score} points`) + (newBest ? ' · new best' : '');
+  document.getElementById('runs').prepend(li);
+  document.getElementById('none').hidden = true;
+});
+</script>
+</body>
+</html>
