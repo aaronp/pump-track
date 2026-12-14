@@ -1,4 +1,4 @@
-// The module a nano host imports (dist/module.js): the `pumptrack` provider (default export) and its view.
+// The module a nano host imports (dist/module.js): the `games.pump-track` provider (default export) and its view.
 // The view is <pump-track-game> plus a `target` setter: given the host's { app, runtime, pod }, it records each
 // finished run on its pod, which publishes `finished`.
 import type { Application, Interface } from '@pritzlaff/nano-core'
@@ -26,5 +26,5 @@ class HostedGame extends PumpTrackGame {
 }
 
 export default app.provider
-export const views = { 'pumptrack/game': 'pump-track-nano' }
+export const views = { 'games.pump-track/game': 'pump-track-nano' }
 if (!customElements.get('pump-track-nano')) customElements.define('pump-track-nano', HostedGame)

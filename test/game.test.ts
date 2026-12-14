@@ -42,6 +42,6 @@ test('record publishes finished', async () => {
 test('the build: module.js leaves nano-core bare, nano.json names it', async () => {
   await $`bun scripts/build.ts`.cwd(root).quiet()
   expect(await Bun.file(join(root, 'dist/module.js')).text()).toMatch(/from"@pritzlaff\/nano-core"/)
-  expect((await Bun.file(join(root, 'dist/nano.json')).json()).modules).toEqual({ pumptrack: './module.js' })
+  expect((await Bun.file(join(root, 'dist/nano.json')).json()).modules).toEqual({ 'games.pump-track': './module.js' })
   expect(await Bun.file(join(root, 'dist/index.html')).exists()).toBe(true)
 }, 30000)
